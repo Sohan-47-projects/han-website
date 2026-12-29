@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohan Bag | ME</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Typography: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ctos: {
+                            bg: '#050507',
+                            surface: '#0c0e12',
+                            border: '#1f242d',
+                            cyan: '#00d2ff',
+                            text: '#e6e8eb',
+                            muted: '#8892a0',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #e6e8eb;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Toggle active state */
+        .toggle-active {
+            background-color: #00d2ff;
+            color: #050507;
+            font-weight: 600;
+        }
+        .toggle-inactive {
+            background-color: transparent;
+            color: #8892a0;
+        }
+        .toggle-inactive:hover {
+            color: #e6e8eb;
+        }
+
+        /* Minimal dark scrollbar for overlays */
+        #music-list, #gamedev-body, #math-list {
+            scrollbar-width: thin;
+            scrollbar-color: #1f242d #050507;
+        }
+        #music-list::-webkit-scrollbar, #gamedev-body::-webkit-scrollbar, #math-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        #music-list::-webkit-scrollbar-track, #gamedev-body::-webkit-scrollbar-track, #math-list::-webkit-scrollbar-track {
+            background: #050507;
+        }
+        #music-list::-webkit-scrollbar-thumb, #gamedev-body::-webkit-scrollbar-thumb, #math-list::-webkit-scrollbar-thumb {
+            background: #1f242d;
+        }
+        #music-list::-webkit-scrollbar-thumb:hover, #gamedev-body::-webkit-scrollbar-thumb:hover, #math-list::-webkit-scrollbar-thumb:hover {
+            background: #00d2ff;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #me-hero h1, #me-hero p { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+            #me-hero p { animation-delay: 0.12s; }
+            @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ctos-cyan selection:text-black">
+
+    <!-- Top Navigation Bar with PORTFOLIO / ME Links -->
+    <header class="sticky top-0 z-50 border-b border-ctos-border/80 bg-ctos-bg/85 backdrop-blur-md">
+        <div class="w-full px-6 lg:px-12 h-16 flex items-center justify-between">
+            <a href="index.html" class="font-mono text-sm text-ctos-text hover:text-ctos-cyan transition-colors">
+                Sohan Bag
+            </a>
+
+            <div class="flex items-center gap-3">
+                <nav class="inline-flex border border-ctos-border bg-ctos-surface p-0.5 font-mono text-xs tracking-wider" aria-label="View Switcher">
+                    <a
+                        href="index.html"
+                        class="toggle-inactive px-4 py-1.5 transition-colors"
+                    >
+                        PORTFOLIO
+                    </a>
+                    <a
+                        href="me.html"
+                        aria-current="page"
+                        class="toggle-active px-4 py-1.5 transition-colors"
+                    >
+                        ME
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow w-full px-6 lg:px-12 py-12 space-y-12">
+
+        <!-- Hero -->
+        <section id="me-hero" class="space-y-4 border-b border-ctos-border pb-10">
+            <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-white uppercase">
+                ME
+            </h1>
+            <p class="text-base sm:text-lg text-ctos-text max-w-2xl leading-relaxed">
+                I tried my absolute best to sound professional on the left side, however this side is more of an archive of stuff I like, so welcome, I guess.
+            </p>
+        </section>
+
+        <!-- Interconnected Holographic Node Map (No Box) -->
+        <section class="space-y-4">
+            <p class="text-sm text-ctos-muted max-w-2xl leading-relaxed">
+                Some of my interests. I will probably not update them, but I will try to at least put whatever I can.
+            </p>
+
+            <div class="relative w-full h-[420px] sm:h-[480px] overflow-hidden">
+                <canvas id="me-graph" class="w-full h-full block cursor-pointer" style="touch-action: none;"></canvas>
+            </div>
+
+            <!-- Minimal one-line readout on hover/click (no box, no description) -->
+            <div class="min-h-[1.75rem] flex items-center justify-center text-center font-mono text-xs sm:text-sm">
+                <span id="insp-line" class="text-ctos-muted transition-colors">
+                    hover or click a node
+                </span>
+            </div>
+        </section>
+
+        <!-- Theme Note -->
+        <section class="pt-6 border-t border-ctos-border/60">
+            <p class="font-mono text-xs sm:text-sm text-ctos-muted max-w-3xl leading-relaxed">
+                Oh, if you are wondering about the website theme: at the time of making this website, I was playing Watch Dogs, so I tried the ctOS-ish theme—tried my best not to make it look vibe-codey. (I usually prefer minimalistic design.)
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-ctos-border/60 py-8 mt-auto">
+        <div class="w-full px-6 lg:px-12 flex items-center justify-between font-mono text-xs text-ctos-muted">
+            <span>&copy; <span id="year"></span> Sohan Bag</span>
+            <a href="https://orcid.org/0009-0000-2781-458X" target="_blank" rel="noopener noreferrer" class="hover:text-ctos-cyan transition-colors">
+                ORCID: 0009-0000-2781-458X
+            </a>
+        </div>
+    </footer>
+
+    <!-- Minimal Music Overlay -->
+    <div id="music-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Music Player">
+        <div class="w-full max-w-md border border-ctos-border bg-ctos-bg font-mono text-xs overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-ctos-border">
+                <span class="text-ctos-text tracking-wider uppercase">music</span>
+                <div class="flex items-center gap-3 text-[11px]">
+                    <button id="music-rescan" type="button" class="text-ctos-muted hover:text-ctos-cyan transition-colors cursor-pointer">
+                        scan
+                    </button>
+                    <button id="music-close" type="button" class="text-ctos-muted hover:text-white transition-colors cursor-pointer" aria-label="Close music player">
+                        esc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4 space-y-4">
+                <!-- Personal note -->
+                <p class="font-sans text-xs text-ctos-muted leading-relaxed">
+                    I made these tracks in high school for my friend&rsquo;s animation videos. I had no idea what I was doing, so they may sound a bit&hellip; diverse, but I think there&rsquo;s some sort of identity in them, hopefully. (<span class="text-ctos-text">ManovalentAscension</span> and <span class="text-ctos-text">AfterSilence</span> are my favorites.)
+                </p>
+
+                <!-- Now playing & progress -->
+                <div class="space-y-2 pt-2 border-t border-ctos-border/60">
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="music-now-title" class="truncate text-white">No track loaded</div>
+                        <div id="music-time" class="shrink-0 text-[11px] text-ctos-muted tabular-nums">00:00 / 00:00</div>
+                    </div>
+
+                    <div id="music-progress-wrap" class="relative py-2 -my-2 cursor-pointer select-none touch-none" role="progressbar" aria-label="Seek track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="relative h-1 w-full bg-ctos-surface">
+                            <div id="music-progress" class="h-full bg-ctos-cyan w-0 transition-[width] duration-75"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport controls -->
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <div class="flex items-center gap-3">
+                        <button id="music-prev" type="button" class="text-ctos-muted hover:text-white transition-colors cursor-pointer" title="Previous">
+                            prev
+                        </button>
+                        <button id="music-play" type="button" class="text-ctos-cyan hover:text-white font-semibold transition-colors cursor-pointer" title="Play / Pause">
+                            play
+                        </button>
+                        <button id="music-next" type="button" class="text-ctos-muted hover:text-white transition-colors cursor-pointer" title="Next">
+                            next
+                        </button>
+                    </div>
+                    <label class="flex items-center gap-1.5 text-ctos-muted">
+                        <span>vol</span>
+                        <input id="music-vol" type="range" min="0" max="1" step="0.02" value="0.8" class="w-16 accent-[#00d2ff] cursor-pointer">
+                    </label>
+                </div>
+
+                <!-- Track list -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px] text-ctos-muted uppercase tracking-wider">
+                        <span>tracks</span>
+                        <span id="music-status">idle</span>
+                    </div>
+                    <ul id="music-list" class="max-h-40 overflow-y-auto divide-y divide-ctos-border/50 border-y border-ctos-border/60"></ul>
+                </div>
+
+                <!-- Local fallback loader -->
+                <div class="flex items-center justify-between gap-2 text-[11px] text-ctos-muted">
+                    <span class="truncate">Or load local audio files:</span>
+                    <label class="shrink-0 text-ctos-text hover:text-ctos-cyan cursor-pointer transition-colors">
+                        load
+                        <input id="music-file-input" type="file" accept="audio/*,video/mp4,.mp4" multiple class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <audio id="music-audio" preload="metadata"></audio>
+        </div>
+    </div>
+
+    <!-- Minimal Gamedev Overlay -->
+    <div id="gamedev-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Gamedev Archive">
+        <div class="w-full max-w-2xl border border-ctos-border bg-ctos-bg font-mono text-xs overflow-hidden">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-ctos-border">
+                <span class="text-ctos-text tracking-wider uppercase">gamedev</span>
+                <button id="gamedev-close" type="button" class="text-[11px] text-ctos-muted hover:text-white transition-colors cursor-pointer" aria-label="Close gamedev archive">
+                    esc
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div id="gamedev-body" class="max-h-[75vh] overflow-y-auto p-5 space-y-4 font-sans text-xs sm:text-sm text-ctos-text leading-relaxed">
+                <p class="font-mono text-xs uppercase tracking-wider text-ctos-cyan">Story time:</p>
+
+                <p class="text-ctos-muted">
+                    It was September 2020. Influenced by the greatness of DaniDev, I decided to try out Unity myself. After that, I made a LOT of games, but they were absolute garbage—none of the games I&rsquo;ve made so far are anywhere near good. (Still, I love making games and return to it now and then. Unity feels like home to me; I stick to the non-bloated older version.) I used to spend 2&ndash;3 months on each of these disasters, making trailers and whatnot. Anyway, they shall never see the light of day. I&rsquo;m searching for some screenshots or footage to archive here. Maybe I&rsquo;ll put them on itch.io if I feel daring. Let me try to remember the games I&rsquo;ve made so far&hellip;
+                </p>
+
+                <ol class="space-y-3 border-l border-ctos-border pl-4 text-ctos-muted">
+                    <li>
+                        <span class="text-white font-medium">1) Unnamed FPS Game</span> <span class="font-mono text-[11px]">(Sept&ndash;Dec 2020)</span>: I slammed a gun in front of the camera, made ragdolls (they were horrible), had the guns shoot white balls, and spammed trees and grass everywhere until it ran at a whopping 5 FPS.
+                    </li>
+                    <li>
+                        <span class="text-white font-medium">2) Unnamed 2D Game</span> <span class="font-mono text-[11px]">(Oct 2020)</span>: Randomly made it while learning from a Brackeys video—just a spaceship dodging obstacles.
+                    </li>
+                    <li>
+                        <span class="text-white font-medium">3) Ominous Velocity</span> <span class="font-mono text-[11px]">(Jan&ndash;Mar 2021)</span>: The first proper game I made. It was a basic racing game with a story told entirely through mission objectives (smh), though I&rsquo;m still pretty proud of the map design. Three of my friends played it, and here are their reviews as I remember them:
+                        <div class="mt-1.5 pl-3 border-l border-ctos-border/60 font-mono text-[11px] space-y-0.5 text-ctos-text/90">
+                            <p>&ldquo;The water looks like petrol.&rdquo; &mdash; Friend A</p>
+                            <p>&ldquo;Absolutely terrible handling, cars drift right, enemy AI just slams you off the road, and the graphics are&hellip;&rdquo; &mdash; Friend B</p>
+                            <p>&ldquo;There is a story?&rdquo; &mdash; Friend C</p>
+                        </div>
+                        <span class="block mt-1 italic">(I still have the files. That&rsquo;s a threat.)</span>
+                    </li>
+                    <li>
+                        <span class="text-white font-medium">4) Dead Instinct</span> <span class="font-mono text-[11px]">(May&ndash;Aug 2021)</span>: A zombie game with a story that kept spiraling out of scope. At some point, I was just running around the map imagining the plot. The maps were huge for every level, the guns worked, the zombie AI was&hellip; functional, and I even sneaked in a Resident Evil reference. Eventually, I just stopped working on it.
+                    </li>
+                    <li>
+                        <span class="text-white font-medium">5) Revenge</span> <span class="font-mono text-[11px]">(Jul&ndash;Dec 2022)</span>: A third-person shooter with a story&mdash;I even made a trailer for it. The protagonist lives on a place called Icarus Island in a post-WW3 world ruled by a corporation with a droid army. They invade the island and wipe out everyone except the protagonist, who seeks revenge through guerrilla warfare. Only two of my friends played it, and it became a running inside joke. (I put WAY too much fog in the game to cut draw distance and optimize it, so enemies just aimed at you from inside the fog with laser pointers and destroyed you&hellip; pretty fun experience.)
+                    </li>
+                </ol>
+
+                <p class="text-ctos-muted">
+                    After that, I quit gamedev for 2023. I made my return in 2024 during my high school-to-college transition break. I wanted to make games, but my PC was hospitalized, so I did the most reasonable thing: I made a tank game in Desmos. It was SO fun. I could probably talk a lot about how I built it, placed sprites, and controlled them with parametric equations, but that&rsquo;s for another day.
+                </p>
+
+                <p class="text-ctos-muted">
+                    Later, in August 2024, I tried to make a sequel to <span class="text-ctos-text">Ominous Velocity</span>&hellip; and it looked really GOOD. I&rsquo;ll add some photos if I find them. It had procedural vehicle damage and better AI (not really&mdash;just a better car physics script; the AI was more or less the same). Too bad I didn&rsquo;t finish it.
+                </p>
+
+                <p class="text-ctos-muted">
+                    Up to that point, I had made games by stealing code from Stack Overflow and modifying it (which is how I indirectly learned programming and the concept of functions in math). Then 2025 came, and vibe coding became a thing. I tried using it to make games, but it didn&rsquo;t feel fun anymore. I still fell into it and made some terrible disasters, like a Risk-inspired strategy game called <span class="text-ctos-text">Cerveau</span>. I made my friends play it, and I think they were traumatized by the absolute cognitive overload of the UI design&mdash;on top of it being bland. You can check it out at <a href="https://cervaux.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-ctos-cyan hover:underline">https://cervaux.onrender.com/</a>; good luck. I can clearly see why it was so terrible&mdash;God knows what was going through my mind while making it. After that, I made a submarine game, I guess. I might put that on itch.io if I ever feel like it. So that&rsquo;s basically what gamedev is to me. I still have a few projects lying around for when I&rsquo;m bored, and I&rsquo;ll keep making games as therapy&mdash;even if my games make people need therapy.
+                </p>
+
+                <p class="pt-3 border-t border-ctos-border/60 text-ctos-text">
+                    I do have an itch.io account where you can download and play a game I made a while back—a twisted take on Pong. Here&rsquo;s the link: <a href="https://fsnovisor47.itch.io/is-that-pong" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-ctos-cyan hover:underline">https://fsnovisor47.itch.io/is-that-pong</a>
+                </p>
+
+                <!-- Screenshot Archive (scans ./gamedev/) -->
+                <div class="pt-4 border-t border-ctos-border/60 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-ctos-muted uppercase tracking-wider">
+                        <span>archive photos</span>
+                        <div class="flex items-center gap-3">
+                            <span id="gamedev-photo-status">idle</span>
+                            <button id="gamedev-photo-rescan" type="button" class="text-ctos-muted hover:text-ctos-cyan transition-colors cursor-pointer">
+                                scan
+                            </button>
+                        </div>
+                    </div>
+                    <div id="gamedev-photos" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal ABLE Overlay -->
+    <div id="able-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="ABLE LaTeX Editor">
+        <div class="w-full max-w-md border border-ctos-border bg-ctos-bg font-mono text-xs overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-ctos-border">
+                <span class="text-ctos-text tracking-wider uppercase">able</span>
+                <button id="able-close" type="button" class="text-[11px] text-ctos-muted hover:text-white transition-colors cursor-pointer" aria-label="Close ABLE">
+                    esc
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <p class="font-sans text-xs text-ctos-muted leading-relaxed">
+                    It&rsquo;s just a better LaTeX editor. (You don&rsquo;t need to know or write LaTeX to use it.)
+                </p>
+                <div class="space-y-2 pt-2 border-t border-ctos-border/60 text-[11px]">
+                    <a href="https://ablelatex.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1.5 text-ctos-text hover:text-ctos-cyan transition-colors">
+                        <span>PC</span>
+                        <span class="text-ctos-muted">ablelatex.vercel.app</span>
+                    </a>
+                    <a href="https://able-latex-mobile.vercel.app" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 py-1.5 text-ctos-text hover:text-ctos-cyan transition-colors">
+                        <span>Mobile <span class="text-ctos-muted">(almost made me go insane)</span></span>
+                        <span class="shrink-0 text-ctos-muted">open</span>
+                    </a>
+                    <a href="https://github.com/Sohan-47/ABLE-A-Better-LaTeX-Editor" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1.5 text-ctos-text hover:text-ctos-cyan transition-colors">
+                        <span>GitHub</span>
+                        <span class="text-ctos-muted">Sohan-47/ABLE</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Math Overlay (scans ./Complex/ for PDFs) -->
+    <div id="math-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Math Archive">
+        <div class="w-full max-w-md border border-ctos-border bg-ctos-bg font-mono text-xs overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-ctos-border">
+                <span class="text-ctos-text tracking-wider uppercase">math</span>
+                <div class="flex items-center gap-3 text-[11px]">
+                    <button id="math-rescan" type="button" class="text-ctos-muted hover:text-ctos-cyan transition-colors cursor-pointer">
+                        scan
+                    </button>
+                    <button id="math-close" type="button" class="text-ctos-muted hover:text-white transition-colors cursor-pointer" aria-label="Close math archive">
+                        esc
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 space-y-4">
+                <p class="font-sans text-xs text-ctos-muted leading-relaxed">
+                    I have a lot to put in here, but for now enjoy my &ldquo;A Gentle Introduction to Complex Analysis.&rdquo;
+                </p>
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px] text-ctos-muted uppercase tracking-wider">
+                        <span>pdfs (/Complex)</span>
+                        <span id="math-status">idle</span>
+                    </div>
+                    <ul id="math-list" class="max-h-48 overflow-y-auto divide-y divide-ctos-border/50 border-y border-ctos-border/60"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            const canvas = document.getElementById('me-graph');
+            const inspLine = document.getElementById('insp-line');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const nodeDefs = [
+                { id: 'music',   label: 'music',   line: 'listen to some music I made' },
+                { id: 'gamedev', label: 'gamedev', line: 'I am sorry' },
+                { id: 'physics', label: 'physics', line: 'rambling about theories I like' },
+                { id: 'math',    label: 'math',    line: 'oh boy, where do I begin' },
+                { id: 'able',    label: 'able',    line: 'a better LaTeX editor' },
+                { id: 'history', label: 'history', line: 'might have some of my highlights and what-ifs' },
+                { id: 'nand',    label: 'nand',    line: 'CPUs made from scratch and some other abominations' },
+                { id: 'stories', label: 'stories', line: 'some of my literary works (coughs)' }
+            ];
+
+            // All-to-all mesh edges
+            const edges = [];
+            for (let i = 0; i < nodeDefs.length; i++) {
+                for (let j = i + 1; j < nodeDefs.length; j++) {
+                    edges.push([nodeDefs[i].id, nodeDefs[j].id]);
+                }
+            }
+
+            let w = 0, h = 0;
+            let nodes = [];
+            let hoveredId = null;
+            let selectedId = null;
+            let dragNode = null;
+            let dragMoved = false;
+
+            const getNodeById = (id) => nodes.find(n => n.id === id);
+
+            function initPositions() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                w = Math.max(rect.width, 300);
+                h = Math.max(rect.height, 320);
+
+                const cx = w / 2;
+                const cy = h / 2;
+                const rx = Math.min(w * 0.34, 290);
+                const ry = Math.min(h * 0.32, 150);
+
+                nodes = nodeDefs.map((def, i) => {
+                    const ang = (i / nodeDefs.length) * Math.PI * 2 - Math.PI / 2;
+                    return {
+                        id: def.id,
+                        label: def.label,
+                        line: def.line,
+                        x: cx + Math.cos(ang) * rx,
+                        y: cy + Math.sin(ang) * ry,
+                        baseAng: ang
+                    };
+                });
+            }
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const nw = Math.max(rect.width, 300);
+                const nh = Math.max(rect.height, 320);
+
+                if (w > 0 && h > 0 && nodes.length) {
+                    const sx = nw / w;
+                    const sy = nh / h;
+                    nodes.forEach(n => {
+                        n.x = Math.max(36, Math.min(nw - 36, n.x * sx));
+                        n.y = Math.max(46, Math.min(nh - 46, n.y * sy));
+                    });
+                }
+
+                w = nw;
+                h = nh;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function updateReadout() {
+                const activeId = hoveredId || selectedId;
+                const n = activeId ? getNodeById(activeId) : null;
+                if (!inspLine) return;
+                if (n) {
+                    inspLine.textContent = n.label + ' : ' + n.line;
+                    inspLine.className = 'text-ctos-cyan transition-colors';
+                } else {
+                    inspLine.textContent = 'hover or click a node';
+                    inspLine.className = 'text-ctos-muted transition-colors';
+                }
+            }
+
+            function hitTest(px, py) {
+                for (let i = nodes.length - 1; i >= 0; i--) {
+                    const n = nodes[i];
+                    if (Math.hypot(px - n.x, py - n.y) <= 28) return n;
+                }
+                return null;
+            }
+
+            function getPointer(e) {
+                const r = canvas.getBoundingClientRect();
+                return { x: e.clientX - r.left, y: e.clientY - r.top };
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                const p = getPointer(e);
+                const hit = hitTest(p.x, p.y);
+                dragMoved = false;
+                if (hit) {
+                    dragNode = hit;
+                    canvas.setPointerCapture(e.pointerId);
+                } else {
+                    selectedId = null;
+                    updateReadout();
+                }
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                const p = getPointer(e);
+                if (dragNode) {
+                    dragMoved = true;
+                    dragNode.x = Math.max(36, Math.min(w - 36, p.x));
+                    dragNode.y = Math.max(46, Math.min(h - 46, p.y));
+                    return;
+                }
+                const hit = hitTest(p.x, p.y);
+                const newHover = hit ? hit.id : null;
+                if (newHover !== hoveredId) {
+                    hoveredId = newHover;
+                    updateReadout();
+                }
+            });
+
+            canvas.addEventListener('pointerup', (e) => {
+                if (dragNode) {
+                    if (!dragMoved) {
+                        if (dragNode.id === 'music') {
+                            selectedId = 'music';
+                            updateReadout();
+                            openMusicOverlay();
+                        } else if (dragNode.id === 'gamedev') {
+                            selectedId = 'gamedev';
+                            updateReadout();
+                            openGamedevOverlay();
+                        } else if (dragNode.id === 'able') {
+                            selectedId = 'able';
+                            updateReadout();
+                            openAbleOverlay();
+                        } else if (dragNode.id === 'math') {
+                            selectedId = 'math';
+                            updateReadout();
+                            openMathOverlay();
+                        } else {
+                            selectedId = (selectedId === dragNode.id) ? null : dragNode.id;
+                            updateReadout();
+                        }
+                    }
+                    dragNode = null;
+                    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+                }
+            });
+
+            canvas.addEventListener('pointerleave', () => {
+                if (!dragNode) {
+                    hoveredId = null;
+                    updateReadout();
+                }
+            });
+
+            initPositions();
+            resize();
+            window.addEventListener('resize', resize);
+
+            function tick(now) {
+                requestAnimationFrame(tick);
+                const t = now * 0.001;
+                const activeId = hoveredId || selectedId;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle idle breathing drift for non-dragged nodes
+                nodes.forEach((n, i) => {
+                    if (n === dragNode) return;
+                    n.x += Math.sin(t * 0.7 + i * 1.9) * 0.08;
+                    n.y += Math.cos(t * 0.6 + i * 2.3) * 0.08;
+                });
+
+                // Draw all-to-all links with subtle ctOS signal sizzle & jitter
+                edges.forEach(([aid, bid], edgeIdx) => {
+                    const a = getNodeById(aid);
+                    const b = getNodeById(bid);
+                    if (!a || !b) return;
+
+                    const isEdgeActive = activeId && (aid === activeId || bid === activeId);
+                    const dx = b.x - a.x;
+                    const dy = b.y - a.y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    const nx = -dy / dist;
+                    const ny = dx / dist;
+
+                    const flicker = Math.sin(t * 26 + edgeIdx * 7.3) > 0.72;
+                    if (isEdgeActive) {
+                        ctx.strokeStyle = flicker
+                            ? 'rgba(0, 210, 255, 0.55)'
+                            : 'rgba(0, 210, 255, 0.24)';
+                        ctx.lineWidth = flicker ? 1.4 : 1;
+                    } else if (activeId) {
+                        ctx.strokeStyle = 'rgba(0, 210, 255, 0.04)';
+                        ctx.lineWidth = 1;
+                    } else {
+                        ctx.strokeStyle = flicker
+                            ? 'rgba(0, 210, 255, 0.28)'
+                            : 'rgba(0, 210, 255, 0.12)';
+                        ctx.lineWidth = 1;
+                    }
+
+                    const segments = isEdgeActive ? 10 : 6;
+                    const amp = isEdgeActive ? (flicker ? 3.2 : 1.4) : (flicker ? 1.8 : 0.45);
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    for (let s = 1; s < segments; s++) {
+                        const u = s / segments;
+                        const px = a.x + dx * u;
+                        const py = a.y + dy * u;
+                        const jitter = Math.sin(t * 42 + edgeIdx * 13.7 + s * 9.1) *
+                                       Math.cos(t * 17 + s * 5.3) * amp;
+                        ctx.lineTo(px + nx * jitter, py + ny * jitter);
+                    }
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+
+                    // Occasional crisp sizzle spark traveling along active/flickering links
+                    if (isEdgeActive || (flicker && edgeIdx % 3 === 0)) {
+                        const su = ((t * (isEdgeActive ? 1.15 : 0.65) + edgeIdx * 0.37) % 1);
+                        const sx = a.x + dx * su;
+                        const sy = a.y + dy * su;
+                        ctx.fillStyle = isEdgeActive ? '#00d2ff' : 'rgba(0, 210, 255, 0.55)';
+                        ctx.fillRect(sx - 1.2, sy - 1.2, 2.4, 2.4);
+                    }
+                });
+
+                // Draw nodes — hovering or clicking highlights ONLY that node
+                ctx.font = '12px JetBrains Mono, monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+
+                nodes.forEach(n => {
+                    const isActive = n.id === activeId;
+                    const isDimmed = Boolean(activeId) && !isActive;
+
+                    // Outer rotating ctOS reticle for active node
+                    if (isActive) {
+                        ctx.save();
+                        ctx.translate(n.x, n.y);
+                        ctx.rotate(t * 0.9);
+                        ctx.strokeStyle = '#00d2ff';
+                        ctx.lineWidth = 1.2;
+                        const r = 18;
+                        for (let c = 0; c < 4; c++) {
+                            ctx.beginPath();
+                            ctx.arc(0, 0, r, c * (Math.PI / 2) + 0.15, (c + 1) * (Math.PI / 2) - 0.15);
+                            ctx.stroke();
+                        }
+                        ctx.restore();
+                    }
+
+                    // Node ring
+                    ctx.strokeStyle = isActive
+                        ? '#00d2ff'
+                        : isDimmed
+                            ? 'rgba(0, 210, 255, 0.14)'
+                            : 'rgba(0, 210, 255, 0.48)';
+                    ctx.lineWidth = isActive ? 2 : 1.2;
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, isActive ? 9 : 6.5, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Inner core
+                    ctx.fillStyle = isActive
+                        ? '#ffffff'
+                        : isDimmed
+                            ? 'rgba(0, 210, 255, 0.18)'
+                            : '#00d2ff';
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, isActive ? 4 : 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Node label
+                    ctx.fillStyle = isActive
+                        ? '#ffffff'
+                        : isDimmed
+                            ? 'rgba(136, 146, 160, 0.35)'
+                            : '#e6e8eb';
+                    ctx.fillText(n.label, n.x, n.y + 14);
+                });
+
+                // Floating on-node preview tag for the hovered/clicked node
+                if (activeId) {
+                    const n = getNodeById(activeId);
+                    if (n) {
+                        const text = n.line;
+                        ctx.save();
+                        ctx.font = '11px JetBrains Mono, monospace';
+                        const tw = ctx.measureText(text).width;
+                        const padX = 10;
+                        const boxW = tw + padX * 2;
+                        const boxH = 26;
+
+                        // Keep preview cleanly inside the canvas bounds
+                        let bx = n.x - boxW / 2;
+                        let by = n.y - 46;
+                        if (by < 10) by = n.y + 34;
+                        bx = Math.max(10, Math.min(w - boxW - 10, bx));
+
+                        // Tiny leader line from node to preview
+                        ctx.strokeStyle = 'rgba(0, 210, 255, 0.7)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, by < n.y ? n.y - 18 : n.y + 18);
+                        ctx.lineTo(n.x, by < n.y ? by + boxH : by);
+                        ctx.stroke();
+
+                        // Crisp minimal floating readout (no heavy card chrome)
+                        ctx.fillStyle = 'rgba(5, 5, 7, 0.9)';
+                        ctx.fillRect(bx, by, boxW, boxH);
+                        ctx.strokeStyle = 'rgba(0, 210, 255, 0.65)';
+                        ctx.strokeRect(bx, by, boxW, boxH);
+
+                        ctx.fillStyle = '#e6e8eb';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(text, bx + boxW / 2, by + boxH / 2 + 0.5);
+                        ctx.restore();
+                    }
+                }
+            }
+
+            requestAnimationFrame(tick);
+
+            // =========================================================
+            // Minimal Gamedev Overlay
+            // =========================================================
+            const gamedevOverlay = document.getElementById('gamedev-overlay');
+            const gamedevClose = document.getElementById('gamedev-close');
+            const gamedevPhotos = document.getElementById('gamedev-photos');
+            const gamedevPhotoStatus = document.getElementById('gamedev-photo-status');
+            const gamedevPhotoRescan = document.getElementById('gamedev-photo-rescan');
+            const IMG_EXT_RE = /\.(png|jpe?g|webp|gif|bmp|avif)$/i;
+            let gamedevScannedOnce = false;
+
+            function cleanPhotoTitle(pathOrName) {
+                const base = pathOrName.split('/').pop() || pathOrName;
+                try {
+                    return decodeURIComponent(base).replace(IMG_EXT_RE, '').replace(/[_-]+/g, ' ');
+                } catch (_) {
+                    return base.replace(IMG_EXT_RE, '');
+                }
+            }
+
+            async function scanGamedevPhotos() {
+                gamedevPhotoStatus.textContent = 'scanning...';
+                gamedevPhotos.innerHTML = '';
+                const found = new Map();
+                const dir = './gamedev/';
+
+                // 1) Optional manifest: ./gamedev/photos.json -> ["shot1.png"] or [{title, src}]
+                try {
+                    const res = await fetch(dir + 'photos.json', { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            data.forEach(item => {
+                                const src = typeof item === 'string' ? item : item && item.src;
+                                if (!src) return;
+                                const resolved = src.startsWith('http') || src.startsWith('./') || src.startsWith('/') ? src : dir + src;
+                                found.set(resolved, {
+                                    title: (typeof item === 'object' && item.title) ? item.title : cleanPhotoTitle(src),
+                                    src: resolved
+                                });
+                            });
+                        }
+                    }
+                } catch (_) {}
+
+                // 2) Auto-parse directory listing from "./gamedev/" (works on local servers like python -m http.server)
+                if (!found.size) {
+                    try {
+                        const res = await fetch(dir, { cache: 'no-store' });
+                        if (res.ok) {
+                            const html = await res.text();
+                            const doc = new DOMParser().parseFromString(html, 'text/html');
+                            doc.querySelectorAll('a[href]').forEach(a => {
+                                const href = a.getAttribute('href') || '';
+                                if (IMG_EXT_RE.test(href)) {
+                                    const src = href.startsWith('http') || href.startsWith('./') || href.startsWith('/') ? href : dir + href;
+                                    found.set(src, { title: cleanPhotoTitle(href), src });
+                                }
+                            });
+                        }
+                    } catch (_) {}
+                }
+
+                const photos = Array.from(found.values());
+                gamedevScannedOnce = true;
+                gamedevPhotoStatus.textContent = photos.length ? `${photos.length} found` : '0 found';
+
+                if (!photos.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'col-span-full font-mono text-[11px] text-ctos-muted text-center py-3 border border-ctos-border/50';
+                    empty.textContent = 'No photos found in /gamedev. Run via a local server or add gamedev/photos.json.';
+                    gamedevPhotos.appendChild(empty);
+                    return;
+                }
+
+                photos.forEach(photo => {
+                    const fig = document.createElement('figure');
+                    fig.className = 'border border-ctos-border/60 bg-ctos-surface/40 overflow-hidden';
+                    const link = document.createElement('a');
+                    link.href = photo.src;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    const img = document.createElement('img');
+                    img.src = photo.src;
+                    img.alt = photo.title;
+                    img.loading = 'lazy';
+                    img.className = 'w-full h-36 object-cover hover:opacity-90 transition-opacity';
+                    link.appendChild(img);
+                    const cap = document.createElement('figcaption');
+                    cap.className = 'px-2.5 py-1.5 font-mono text-[11px] text-ctos-text truncate border-t border-ctos-border/50';
+                    cap.textContent = photo.title;
+                    fig.appendChild(link);
+                    fig.appendChild(cap);
+                    gamedevPhotos.appendChild(fig);
+                });
+            }
+
+            function openGamedevOverlay() {
+                gamedevOverlay.classList.remove('hidden');
+                gamedevOverlay.classList.add('flex');
+                if (!gamedevScannedOnce) scanGamedevPhotos();
+            }
+            function closeGamedevOverlay() {
+                gamedevOverlay.classList.add('hidden');
+                gamedevOverlay.classList.remove('flex');
+            }
+            gamedevClose.addEventListener('click', closeGamedevOverlay);
+            gamedevPhotoRescan.addEventListener('click', scanGamedevPhotos);
+            gamedevOverlay.addEventListener('click', (e) => {
+                if (e.target === gamedevOverlay) closeGamedevOverlay();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !gamedevOverlay.classList.contains('hidden')) closeGamedevOverlay();
+            });
+
+            // =========================================================
+            // Minimal ABLE Overlay
+            // =========================================================
+            const ableOverlay = document.getElementById('able-overlay');
+            const ableClose = document.getElementById('able-close');
+
+            function openAbleOverlay() {
+                ableOverlay.classList.remove('hidden');
+                ableOverlay.classList.add('flex');
+            }
+            function closeAbleOverlay() {
+                ableOverlay.classList.add('hidden');
+                ableOverlay.classList.remove('flex');
+            }
+            ableClose.addEventListener('click', closeAbleOverlay);
+            ableOverlay.addEventListener('click', (e) => {
+                if (e.target === ableOverlay) closeAbleOverlay();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !ableOverlay.classList.contains('hidden')) closeAbleOverlay();
+            });
+
+            // =========================================================
+            // Minimal Math Overlay (scans ./Complex/ for PDFs)
+            // =========================================================
+            const mathOverlay = document.getElementById('math-overlay');
+            const mathClose = document.getElementById('math-close');
+            const mathRescan = document.getElementById('math-rescan');
+            const mathList = document.getElementById('math-list');
+            const mathStatus = document.getElementById('math-status');
+            let mathScannedOnce = false;
+
+            function cleanPdfTitle(pathOrName) {
+                const base = pathOrName.split('/').pop() || pathOrName;
+                try {
+                    return decodeURIComponent(base).replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
+                } catch (_) {
+                    return base.replace(/\.pdf$/i, '');
+                }
+            }
+
+            async function scanComplexPdfs() {
+                mathStatus.textContent = 'scanning...';
+                mathList.innerHTML = '';
+                const found = new Map();
+                const complexDir = './Complex/';
+
+                // 1) Optional manifest: ./Complex/pdfs.json -> ["part1.pdf"] or [{title, src}]
+                try {
+                    const res = await fetch(complexDir + 'pdfs.json', { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            data.forEach(item => {
+                                const src = typeof item === 'string' ? item : item && item.src;
+                                if (!src) return;
+                                const resolved = src.startsWith('http') || src.startsWith('./') || src.startsWith('/') ? src : complexDir + src;
+                                found.set(resolved, {
+                                    title: (typeof item === 'object' && item.title) ? item.title : cleanPdfTitle(src),
+                                    src: resolved
+                                });
+                            });
+                        }
+                    }
+                } catch (_) {}
+
+                // 2) Auto-parse directory listing from "./Complex/" (works on local servers like python -m http.server)
+                if (!found.size) {
+                    try {
+                        const res = await fetch(complexDir, { cache: 'no-store' });
+                        if (res.ok) {
+                            const html = await res.text();
+                            const doc = new DOMParser().parseFromString(html, 'text/html');
+                            doc.querySelectorAll('a[href]').forEach(a => {
+                                const href = a.getAttribute('href') || '';
+                                if (/\.pdf$/i.test(href)) {
+                                    const src = href.startsWith('http') || href.startsWith('./') || href.startsWith('/') ? href : complexDir + href;
+                                    found.set(src, { title: cleanPdfTitle(href), src });
+                                }
+                            });
+                        }
+                    } catch (_) {}
+                }
+
+                const pdfs = Array.from(found.values());
+                mathScannedOnce = true;
+                mathStatus.textContent = pdfs.length ? `${pdfs.length} found` : '0 found';
+
+                if (!pdfs.length) {
+                    const li = document.createElement('li');
+                    li.className = 'px-3 py-3 text-[11px] text-ctos-muted text-center';
+                    li.textContent = 'No PDFs found in /Complex. Run via a local server or add Complex/pdfs.json.';
+                    mathList.appendChild(li);
+                    return;
+                }
+
+                pdfs.forEach(pdf => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = pdf.src;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'w-full px-3 py-2 flex items-center justify-between gap-2 text-left text-[11px] text-ctos-text hover:bg-white/5 hover:text-ctos-cyan transition-colors';
+                    a.innerHTML = `<span class="truncate">${pdf.title}</span><span class="shrink-0 text-[10px] text-ctos-muted uppercase">pdf</span>`;
+                    li.appendChild(a);
+                    mathList.appendChild(li);
+                });
+            }
+
+            function openMathOverlay() {
+                mathOverlay.classList.remove('hidden');
+                mathOverlay.classList.add('flex');
+                if (!mathScannedOnce) scanComplexPdfs();
+            }
+
+            function closeMathOverlay() {
+                mathOverlay.classList.add('hidden');
+                mathOverlay.classList.remove('flex');
+            }
+
+            mathClose.addEventListener('click', closeMathOverlay);
+            mathRescan.addEventListener('click', scanComplexPdfs);
+            mathOverlay.addEventListener('click', (e) => {
+                if (e.target === mathOverlay) closeMathOverlay();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mathOverlay.classList.contains('hidden')) closeMathOverlay();
+            });
+
+            // =========================================================
+            // ctOS Holographic Music Overlay (scans root audio tracks)
+            // =========================================================
+            const musicOverlay = document.getElementById('music-overlay');
+            const musicClose = document.getElementById('music-close');
+            const musicRescan = document.getElementById('music-rescan');
+            const musicAudio = document.getElementById('music-audio');
+            const musicPlay = document.getElementById('music-play');
+            const musicPrev = document.getElementById('music-prev');
+            const musicNext = document.getElementById('music-next');
+            const musicVol = document.getElementById('music-vol');
+            const musicNowTitle = document.getElementById('music-now-title');
+            const musicTime = document.getElementById('music-time');
+            const musicProgressWrap = document.getElementById('music-progress-wrap');
+            const musicProgress = document.getElementById('music-progress');
+            const musicList = document.getElementById('music-list');
+            const musicStatus = document.getElementById('music-status');
+            const musicFileInput = document.getElementById('music-file-input');
+
+            const AUDIO_EXT_RE = /\.(mp3|wav|ogg|m4a|mp4a|mp4|flac|aac|webm)$/i;
+            let tracks = [];
+            let currentIdx = -1;
+            let scannedOnce = false;
+
+            function formatTime(sec) {
+                if (!Number.isFinite(sec) || sec < 0) return '00:00';
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            }
+
+            function cleanTitle(pathOrName) {
+                const base = pathOrName.split('/').pop() || pathOrName;
+                try {
+                    return decodeURIComponent(base).replace(AUDIO_EXT_RE, '').replace(/[_-]+/g, ' ');
+                } catch (_) {
+                    return base.replace(AUDIO_EXT_RE, '');
+                }
+            }
+
+            function renderTrackList() {
+                musicList.innerHTML = '';
+                if (!tracks.length) {
+                    const li = document.createElement('li');
+                    li.className = 'px-3 py-3 text-[11px] text-ctos-muted text-center';
+                    li.textContent = 'No audio files found in /music. Use load or add music/tracks.json.';
+                    musicList.appendChild(li);
+                    return;
+                }
+                tracks.forEach((tr, i) => {
+                    const li = document.createElement('li');
+                    const btn = document.createElement('button');
+                    const active = i === currentIdx;
+                    btn.type = 'button';
+                    btn.className = 'w-full px-3 py-2 flex items-center justify-between gap-2 text-left text-[11px] transition-colors cursor-pointer ' +
+                        (active ? 'bg-ctos-cyan/15 text-ctos-cyan' : 'text-ctos-text hover:bg-white/5');
+                    btn.innerHTML = `<span class="truncate">${active ? '▸ ' : ''}${tr.title}</span><span class="shrink-0 text-[10px] text-ctos-muted uppercase">${tr.ext || 'aud'}</span>`;
+                    btn.addEventListener('click', () => loadTrack(i, true));
+                    li.appendChild(btn);
+                    musicList.appendChild(li);
+                });
+            }
+
+            function loadTrack(idx, autoPlay) {
+                if (!tracks.length) return;
+                currentIdx = (idx + tracks.length) % tracks.length;
+                const tr = tracks[currentIdx];
+                musicAudio.src = tr.src;
+                musicNowTitle.textContent = tr.title;
+                musicProgress.style.width = '0%';
+                musicTime.textContent = '00:00 / 00:00';
+                renderTrackList();
+                if (autoPlay) {
+                    musicAudio.play().catch(() => {
+                        musicStatus.textContent = 'playback blocked';
+                    });
+                }
+            }
+
+            async function scanRootForTracks() {
+                musicStatus.textContent = 'scanning...';
+                const found = new Map();
+                const musicDir = './music/';
+
+                // 1) Optional manifest: ./music/tracks.json -> ["song1.wav", "demo.mp4a"] or [{title, src}]
+                try {
+                    const res = await fetch(musicDir + 'tracks.json', { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data)) {
+                            data.forEach(item => {
+                                const src = typeof item === 'string' ? item : item && item.src;
+                                if (!src) return;
+                                const ext = (src.match(AUDIO_EXT_RE) || ['', ''])[1];
+                                const resolved = src.startsWith('http') || src.startsWith('./') || src.startsWith('/') ? src : musicDir + src;
+                                found.set(resolved, {
+                                    title: (typeof item === 'object' && item.title) ? item.title : cleanTitle(src),
+                                    src: resolved,
+                                    ext
+                                });
+                            });
+                        }
+                    }
+                } catch (_) {}
+
+                // 2) Auto-parse directory listing from "./music/" (works on local servers like python -m http.server)
+                if (!found.size) {
+                    try {
+                        const res = await fetch(musicDir, { cache: 'no-store' });
+                        if (res.ok) {
+                            const html = await res.text();
+                            const doc = new DOMParser().parseFromString(html, 'text/html');
+                            doc.querySelectorAll('a[href]').forEach(a => {
+                                const href = a.getAttribute('href') || '';
+                                if (AUDIO_EXT_RE.test(href)) {
+                                    const src = href.startsWith('http') || href.startsWith('./') || href.startsWith('/') ? href : musicDir + href;
+                                    const ext = (href.match(AUDIO_EXT_RE) || ['', ''])[1];
+                                    found.set(src, { title: cleanTitle(href), src, ext });
+                                }
+                            });
+                        }
+                    } catch (_) {}
+                }
+
+                tracks = Array.from(found.values());
+                scannedOnce = true;
+                musicStatus.textContent = tracks.length ? `${tracks.length} found` : '0 found';
+                renderTrackList();
+                if (tracks.length && currentIdx === -1) {
+                    loadTrack(0, false);
+                }
+            }
+
+            function openMusicOverlay() {
+                musicOverlay.classList.remove('hidden');
+                musicOverlay.classList.add('flex');
+                if (!scannedOnce) scanRootForTracks();
+            }
+
+            function closeMusicOverlay() {
+                musicOverlay.classList.add('hidden');
+                musicOverlay.classList.remove('flex');
+            }
+
+            musicClose.addEventListener('click', closeMusicOverlay);
+            musicOverlay.addEventListener('click', (e) => {
+                if (e.target === musicOverlay) closeMusicOverlay();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !musicOverlay.classList.contains('hidden')) closeMusicOverlay();
+            });
+
+            musicRescan.addEventListener('click', scanRootForTracks);
+
+            musicPlay.addEventListener('click', () => {
+                if (!tracks.length) return;
+                if (currentIdx === -1) {
+                    loadTrack(0, true);
+                    return;
+                }
+                if (musicAudio.paused) {
+                    musicAudio.play().catch(() => { musicStatus.textContent = 'playback blocked'; });
+                } else {
+                    musicAudio.pause();
+                }
+            });
+            musicPrev.addEventListener('click', () => loadTrack(currentIdx - 1, !musicAudio.paused));
+            musicNext.addEventListener('click', () => loadTrack(currentIdx + 1, !musicAudio.paused));
+
+            musicVol.addEventListener('input', () => {
+                musicAudio.volume = parseFloat(musicVol.value);
+            });
+            musicAudio.volume = parseFloat(musicVol.value);
+
+            musicAudio.addEventListener('play', () => {
+                musicPlay.textContent = 'PAUSE';
+                musicStatus.textContent = 'playing';
+            });
+            musicAudio.addEventListener('pause', () => {
+                musicPlay.textContent = 'PLAY';
+                if (musicAudio.src) musicStatus.textContent = 'paused';
+            });
+            musicAudio.addEventListener('ended', () => {
+                loadTrack(currentIdx + 1, true);
+            });
+            musicAudio.addEventListener('timeupdate', () => {
+                if (isSeeking) return;
+                const dur = musicAudio.duration || 0;
+                const cur = musicAudio.currentTime || 0;
+                const pct = dur ? (cur / dur) * 100 : 0;
+                musicProgress.style.width = pct + '%';
+                musicProgressWrap.setAttribute('aria-valuenow', Math.round(pct));
+                musicTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+            });
+
+            // Click or drag to seek
+            let isSeeking = false;
+            function seekToPointer(e) {
+                const dur = musicAudio.duration;
+                if (!dur) return;
+                const r = musicProgressWrap.getBoundingClientRect();
+                const pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+                musicProgress.style.width = (pct * 100) + '%';
+                musicProgressWrap.setAttribute('aria-valuenow', Math.round(pct * 100));
+                musicTime.textContent = `${formatTime(pct * dur)} / ${formatTime(dur)}`;
+                musicAudio.currentTime = pct * dur;
+            }
+            musicProgressWrap.addEventListener('pointerdown', (e) => {
+                if (!musicAudio.duration) return;
+                isSeeking = true;
+                musicProgressWrap.setPointerCapture(e.pointerId);
+                seekToPointer(e);
+            });
+            musicProgressWrap.addEventListener('pointermove', (e) => {
+                if (!isSeeking) return;
+                seekToPointer(e);
+            });
+            musicProgressWrap.addEventListener('pointerup', (e) => {
+                if (!isSeeking) return;
+                isSeeking = false;
+                try { musicProgressWrap.releasePointerCapture(e.pointerId); } catch (_) {}
+            });
+            musicProgressWrap.addEventListener('pointercancel', () => {
+                isSeeking = false;
+            });
+
+            musicFileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                tracks = files.map(f => ({
+                    title: cleanTitle(f.name),
+                    src: URL.createObjectURL(f),
+                    ext: (f.name.match(AUDIO_EXT_RE) || ['', ''])[1]
+                }));
+                currentIdx = -1;
+                musicStatus.textContent = `${tracks.length} loaded`;
+                loadTrack(0, false);
+            });
+        })();
+    </script>
+</body>
+</html>
